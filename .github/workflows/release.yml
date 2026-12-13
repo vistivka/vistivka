@@ -124,7 +124,7 @@ jobs:
           releaseId: ${{ needs.draft.outputs.id }}
           tagName: ${{ needs.draft.outputs.tag }}
           # Written once by the last job: written by every build at once, entries could be lost.
-          includeUpdaterJson: false
+          uploadUpdaterJson: false
           args: ${{ matrix.args }}
 
       - name: Check the update files are signed

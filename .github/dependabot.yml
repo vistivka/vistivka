@@ -16,6 +16,13 @@ updates:
     groups:
       cargo:
         patterns: ["*"]
+    ignore:
+      # Moves with Tauri: WebView2's bindings (webview2-com) take this version's types.
+      - dependency-name: windows-core
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Moves with pgp, whose key making takes rand 0.8's generators.
+      - dependency-name: rand
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /
