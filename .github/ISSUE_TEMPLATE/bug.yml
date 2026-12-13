@@ -1,0 +1,53 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: Vistivka version
+      description: In ☰ → About Vistivka, or Settings → Updates.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options:
+        - Windows
+        - macOS
+        - Linux (X11)
+        - Linux (Wayland)
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: System version
+      placeholder: "Windows 11 24H2 / macOS 15 / Ubuntu 24.04, GNOME"
+  - type: input
+    id: provider
+    attributes:
+      label: Mail provider or server
+      description: Gmail, Outlook, Fastmail, your own Dovecot… Never paste a password or an email of someone else.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: The error text, a screenshot with private mail hidden. Never paste a password or a token.

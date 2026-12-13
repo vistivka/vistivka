@@ -1,0 +1,17 @@
+# Git hooks: `npm install` sets them up once the project is a git repository.
+# Skip once with LEFTHOOK=0 git commit …
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: prettier
+      glob: "*.{ts,tsx,js,mjs,json,css,html,md,yml,yaml}"
+      run: npx prettier --check {staged_files}
+    - name: rustfmt
+      glob: "*.rs"
+      run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+
+pre-push:
+  jobs:
+    - name: checks
+      run: npm run check

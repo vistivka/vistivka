@@ -1,0 +1,10 @@
+# LF everywhere, whatever the system: no false changes between Windows and CI.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.icns binary
+
+# Generated: GitHub folds them in diffs and leaves them out of language stats.
+package-lock.json linguist-generated=true
+src-tauri/Cargo.lock linguist-generated=true

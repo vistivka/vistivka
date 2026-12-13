@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="bird" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
+  <g fill="url(#bird)">
+    <path d="M500 470 C420 395 280 325 120 318 C245 392 360 478 468 575 Z"/>
+    <path d="M524 470 C604 395 744 325 904 318 C779 392 664 478 556 575 Z"/>
+    <path d="M512 372 C562 372 588 424 583 500 C578 582 550 642 512 664 C474 642 446 582 441 500 C436 424 462 372 512 372 Z"/>
+    <path d="M468 618 L418 884 L512 728 L606 884 L556 618 Z"/>
+  </g>
+  <ellipse cx="512" cy="452" rx="34" ry="26" fill="#f97316"/>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Vistivka",
+        "width": 1440,
+        "height": 880,
+        "minWidth": 960,
+        "minHeight": 600,
+        "center": true,
+        "decorations": true,
+        "visible": false,
+        "create": false
+      }
+    ]
+  }
+}

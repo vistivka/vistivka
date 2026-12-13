@@ -1,0 +1,85 @@
+[package]
+name = "vistivka"
+version = "0.1.0"
+description = "Vistivka — a light email client for many mailboxes"
+authors = ["Vistivka"]
+license = "MIT"
+repository = "https://github.com/vistivka/vistivka"
+edition = "2021"
+
+[lib]
+name = "vistivka_lib"
+# Desktop only: a cdylib would be linked on every build for nothing.
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+anyhow = "1.0.105"
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc"] }
+async-imap = { version = "0.12.0", default-features = false, features = ["runtime-tokio"] }
+base64 = "0.23.1"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+futures = "0.3.34"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+lettre = { version = "0.11.26", default-features = false, features = ["builder", "hostname", "smtp-transport", "tokio1", "tokio1-rustls", "ring", "rustls-platform-verifier"] }
+log = "0.4.35"
+mail-parser = "1.0.4"
+regex = "1.13.2"
+rrule = "0.14.0"
+chrono-tz = "0.10"
+ring = "0.17"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-platform-verifier = "0.7.1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+tauri = { version = "2.13.0", features = ["tray-icon"] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-notification = "2.8.1"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-single-instance = "2"
+tokio = { version = "1.54.1", features = ["net", "sync", "time", "macros", "rt-multi-thread", "io-util"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+hostname = "0.4"
+uuid = { version = "1.29.3", features = ["v4"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
+pdf-extract = "0.12.1"
+tauri-plugin-updater = "2.14.1"
+pgp = "0.22.0"
+rand = "0.8"
+
+# The windows' app id on Wayland (GTK's program name): the same glib as Tauri's GTK.
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = "0.22"
+# Already under the notification plugin; used directly for our name and icon on notifications.
+notify-rust = "4.18"
+
+[target.'cfg(windows)'.dependencies]
+tauri-winrt-notification = "0.8.1"
+webview2-com = "0.39"
+windows-core = "0.62"
+winreg = "0.56"
+
+# Debug builds filled the disk (13 GB): keep line numbers for backtraces,
+# drop the rest of the debug info.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# Key derivation runs for real in test builds too; unoptimized it takes seconds.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
