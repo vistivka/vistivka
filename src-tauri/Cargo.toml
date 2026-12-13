@@ -30,7 +30,7 @@ regex = "1.13.2"
 rrule = "0.14.0"
 chrono-tz = "0.10"
 ring = "0.17"
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 rustls-platform-verifier = "0.7.1"
 serde = { version = "1.0.230", features = ["derive"] }
@@ -48,7 +48,7 @@ zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2
 pdf-extract = "0.12.1"
 tauri-plugin-updater = "2.14.1"
 pgp = "0.22.0"
-rand = "0.8"
+rand = "0.10"
 
 # The windows' app id on Wayland (GTK's program name): the same glib as Tauri's GTK.
 [target.'cfg(target_os = "linux")'.dependencies]
@@ -59,7 +59,7 @@ notify-rust = "4.18"
 [target.'cfg(windows)'.dependencies]
 tauri-winrt-notification = "0.8.1"
 webview2-com = "0.39"
-windows-core = "0.62"
+windows-core = "0.101"
 winreg = "0.56"
 
 # Debug builds filled the disk (13 GB): keep line numbers for backtraces,
