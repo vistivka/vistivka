@@ -47,7 +47,7 @@ uuid = { version = "1.29.3", features = ["v4"] }
 zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
 pdf-extract = "0.12.1"
 tauri-plugin-updater = "2.14.1"
-pgp = "0.22.0"
+pgp = "0.23.1"
 rand = "0.8"
 
 # The windows' app id on Wayland (GTK's program name): the same glib as Tauri's GTK.
@@ -57,7 +57,7 @@ glib = "0.22"
 notify-rust = "4.18"
 
 [target.'cfg(windows)'.dependencies]
-tauri-winrt-notification = "0.8.1"
+tauri-winrt-notification = "0.9.0"
 webview2-com = "0.39"
 windows-core = "0.62"
 winreg = "0.56"
